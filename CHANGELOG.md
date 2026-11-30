@@ -1,3 +1,11 @@
+# Version 3.3.5
+
+**Release Date** 26 Nov 2026
+
+## Changes
+- [SOFT-9953] vulnerability fixes (upgrade axios to 1.21.1, follow-redirects and form-data with it)
+- [SOFT-9953] vulnerability fixes (upgrade bestzip to 2.2.7); `npm run zip` requires Node.js 20 or later
+
 # Version 3.3.4
 
 **Release Date** 03 Jun 2026
