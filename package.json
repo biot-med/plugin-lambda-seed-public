@@ -18,6 +18,6 @@
     "traceparent": "1.0.0"
   },
   "devDependencies": {
-    "bestzip": "2.2.7"
+    "bestzip": "4.0.5"
   }
 }
