@@ -1,3 +1,11 @@
+# Version 3.3.6
+
+**Release Date** 25 Dec 2026
+
+## Changes
+- vulnerability fixes (upgrade axios to 1.22.0)
+- vulnerability fixes (upgrade bestzip to 4.0.5); `npm run zip` requires Node.js 22 or later
+
 # Version 3.3.5
 
 **Release Date** 26 Nov 2026
