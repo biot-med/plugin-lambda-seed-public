@@ -2,6 +2,7 @@ import {
   createTraceparent,
   configureLogger,
   checkRequestType,
+  getEventLogInfo,
 } from "./src/index.js";
 
 import { BIOT_SHOULD_VALIDATE_JWT } from "./src/index.js";
@@ -16,14 +17,6 @@ let isFirstRun = true;
 // The structure of the event can be anything
 
 export const handler = async (event) => {
-  // The following two logs are just for debugging. You should remove them as soon as you can, the token should not be printed to logs.
-  console.info("At Lambda start, got event: ", event);
-  if (event.body) {
-    console.info("At Lambda start, got body: ", JSON.parse(event.body));
-  } else {
-    console.info("At lambda start, got event with no body.");
-  }
-
   let traceparent = "traceparent-not-set";
 
   // This mapper makes it possible to use all types of the lambdas hooks (notification, interceptors or any other non-specific hooks)
@@ -32,6 +25,9 @@ export const handler = async (event) => {
   // Example: For interceptorPre, you can remove this and at the top of this file add:
   //          import { authenticate, login, extractDataFromEvent, perform, createErrorResponse } from "./src/interceptorPre/index.js"
   let requestType = checkRequestType(event);
+
+  // Do not log the event itself, it contains the access token and may contain patient data.
+  console.info("At Lambda start, got event: ", getEventLogInfo(event, requestType));
 
   const {
     authenticate,
